@@ -910,8 +910,10 @@ function gshow(i){[...$("gtabs").children].forEach((b,j)=>b.setAttribute("aria-p
 gshow(0);
 
 $("fab").onclick=()=>$("chat").hidden=!$("chat").hidden;
-const ai=window.claude?.use?window.claude.use("sample"):Promise.resolve(null);
-if(!window.claude?.use){$("readai").hidden=true;$("q").hidden=true;$("send").hidden=true;$("fab").textContent="常見問題";$("log").textContent="先點常見問題，再到對應的文章讀完整內容。";}
+const AI_URL="";
+const viaWorker=AI_URL?async(msgs,opt)=>{const mode=msgs[0].content===rule?"faq":"tarot";const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode,list:mode==="faq"?K.map((k,i)=>i+" "+k[0]).join("；"):"",messages:msgs.slice(2)})});if(!r.ok)throw new Error("ai "+r.status);const j=await r.json();if(opt&&opt.onText)opt.onText({text:j.text});return{text:j.text}}:null;
+const ai=window.claude?.use?window.claude.use("sample"):Promise.resolve(viaWorker);
+if(!window.claude?.use&&!AI_URL){$("readai").hidden=true;$("q").hidden=true;$("send").hidden=true;$("fab").textContent="常見問題";$("log").textContent="先點常見問題，再到對應的文章讀完整內容。";}
 const K=[
 ["TED：我們都應是女權主義者（中文）","https://www.ted.com/talks/chimamanda_ngozi_adichie_we_should_all_be_feminists?language=zh-tw","影片，適合第一次接觸"],
 ["TED-Ed：為什麼會有月經（英文影片）","https://www.ted.com/talks/ted_ed_why_do_women_have_periods","月經科普動畫"],
