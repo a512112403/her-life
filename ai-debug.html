@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>debug</title><pre id="o">running</pre>
+<script>
+(async()=>{const o=document.getElementById("o");try{const r=await fetch("https://her-life-ai.a512112403.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"tarot",list:"",messages:[{role:"user",content:"抽到星星牌，想聽一句鼓勵"}]})});o.textContent="status "+r.status+"\n"+(await r.text()).slice(0,800)}catch(e){o.textContent="fetch error: "+e}})();
+</script>
