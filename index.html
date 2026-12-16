@@ -910,7 +910,7 @@ function gshow(i){[...$("gtabs").children].forEach((b,j)=>b.setAttribute("aria-p
 gshow(0);
 
 $("fab").onclick=()=>$("chat").hidden=!$("chat").hidden;
-const AI_URL="";
+const AI_URL="https://her-life-ai.a512112403.workers.dev";
 const viaWorker=AI_URL?async(msgs,opt)=>{const mode=msgs[0].content===rule?"faq":"tarot";const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode,list:mode==="faq"?K.map((k,i)=>i+" "+k[0]).join("；"):"",messages:msgs.slice(2)})});if(!r.ok)throw new Error("ai "+r.status);const j=await r.json();if(opt&&opt.onText)opt.onText({text:j.text});return{text:j.text}}:null;
 const ai=window.claude?.use?window.claude.use("sample"):Promise.resolve(viaWorker);
 if(!window.claude?.use&&!AI_URL){$("readai").hidden=true;$("q").hidden=true;$("send").hidden=true;$("fab").textContent="常見問題";$("log").textContent="先點常見問題，再到對應的文章讀完整內容。";}
