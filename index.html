@@ -65,7 +65,13 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 #chat .acts a{white-space:normal}
 textarea{width:100%;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border-radius:8px;padding:8px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-.box.tarot,.box.answer{padding:20px 24px;margin:14px 0 22px}.tarot .acts,.answer .acts{margin-top:14px}#tai{margin-top:14px}.agehint{margin:0 0 10px;color:var(--soft);font-size:.92rem}#tage{margin:0 0 12px}#tage button[aria-pressed=true]{background:var(--plum);color:var(--bg);border-color:var(--plum)}#tex{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}#tex button{white-space:normal;text-align:left;min-height:36px;font-size:14px;background:var(--bg)}.tarot label{display:block;font-size:.9rem;color:var(--soft);margin-bottom:8px}.tarot input{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#card{margin-top:12px;border:2px solid var(--gold);border-radius:14px;padding:14px 16px;background:var(--bg)}#card .num{font-size:.8rem;color:var(--soft)}#card .name{font-size:1.4rem;font-weight:700;color:var(--plum);margin:2px 0 8px}#card .todo{font-size:.9rem;color:var(--soft);margin:8px 0 0}#taiout{white-space:pre-wrap;margin-top:10px}.bigans{font-size:1.5rem;font-weight:700;color:var(--plum);text-align:center;margin:14px 0 4px}
+.box.tarot,.box.answer{padding:20px 24px;margin:14px 0 22px}.tarot .acts,.answer .acts{margin-top:14px}#tai{margin-top:14px}.agehint{margin:0 0 10px;color:var(--soft);font-size:.92rem}#tage{margin:0 0 12px}#tage button[aria-pressed=true]{background:var(--plum);color:var(--bg);border-color:var(--plum)}#tex{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}#tex button{white-space:normal;text-align:left;min-height:36px;font-size:14px;background:var(--bg)}.tarot label{display:block;font-size:.9rem;color:var(--soft);margin-bottom:8px}.tarot input{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#card{margin-top:12px;border:2px solid var(--gold);border-radius:14px;padding:14px 16px;background:var(--bg)}#card .num{font-size:.8rem;color:var(--soft)}#card .name{font-size:1.4rem;font-weight:700;color:var(--plum);margin:2px 0 8px}#card .todo{font-size:.9rem;color:var(--soft);margin:8px 0 0}
+#card{display:flex;gap:14px;align-items:flex-start}
+#card .face{flex:none;width:58px;height:92px;border:2px solid var(--plum);border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:6px 2px;box-sizing:border-box;font-size:.7rem;color:var(--plum);background:var(--card);transition:transform .5s}
+#card .face b{font-size:1.3rem;color:var(--gold)}
+#card.rev .face{transform:rotate(180deg)}
+#card .pos{font-size:.85rem;font-weight:400;color:var(--soft)}
+#card.rev .pos{color:var(--plum)}#taiout{white-space:pre-wrap;margin-top:10px}.bigans{font-size:1.5rem;font-weight:700;color:var(--plum);text-align:center;margin:14px 0 4px}
 </style>
 </head>
 <body>
@@ -651,7 +657,7 @@ textarea{width:100%;font:inherit;font-size:16px;background:var(--bg);color:var(-
 <h2>放鬆一下：抽一張牌</h2>
 <p class="lead">對未來感到不安的時候，可以在這裡抽一張塔羅牌，或翻一頁答案之書。這裡只是好玩、讓心情鬆一點，不是預言，也不能決定妳的人生。真正做決定的，還是妳自己。</p>
 <h3>塔羅牌</h3>
-<p>心裡想著一件事，然後抽一張。這裡用的是塔羅的 22 張大牌，每張牌的意思都是我們用溫柔的角度寫的。</p>
+<p>心裡想著一件事，然後抽一張。這裡用的是塔羅的 22 張大牌，每次抽到的可能是正位或逆位，每張牌的意思都是我們用溫柔的角度寫的。</p>
 <div class="box tarot">
 <p class="agehint">先選妳現在的年紀，會出現那個階段常想的問題，點一下就能直接用：</p>
 <div class="acts" id="tage"></div>
@@ -957,28 +963,28 @@ const clean=t=>t.replace(/【資源[\s\S]*$/,"").trim();
 const hist=[];let asked=0;
 
 const TAROT=[
-["0","愚者","新的開始。不必等到什麼都準備好，帶著好奇心踏出第一步就好。","今天試一件從沒做過的小事。"],
-["I","魔術師","妳手上已經有需要的工具，只是還沒拿出來用。","列出三件妳其實很擅長的事。"],
-["II","女祭司","答案可能已經在妳心裡，給直覺一點安靜的時間。","睡前不滑手機，寫下心裡的一句話。"],
-["III","皇后","照顧別人之前，也記得好好照顧自己。","吃一頓好好的飯，慢慢吃。"],
-["IV","皇帝","為自己訂一點規則和界線，生活會穩一些。","把明天最重要的一件事寫下來。"],
-["V","教皇","找一位信任的人聊聊，經驗可以借來用。","傳訊息給一位很久沒聯絡的朋友。"],
-["VI","戀人","面對選擇時，問問自己真正在乎的是什麼。","寫下這個選擇裡，妳最不想放棄的東西。"],
-["VII","戰車","方向清楚了，就一步一步往前推進。","把大目標拆成今天做得到的一小步。"],
-["VIII","力量","溫柔也是一種力量，不必逞強。","對自己說一句平常會對朋友說的鼓勵。"],
-["IX","隱者","暫時退一步，獨處不是孤單，是整理。","給自己 15 分鐘，什麼都不做。"],
-["X","命運之輪","事情總會轉動，現在的低潮不會永遠停在這裡。","回想一次妳曾經撐過的難關。"],
-["XI","正義","誠實面對事實，公平地對待別人，也對待自己。","把一件拖著的事說清楚。"],
-["XII","吊人","換個角度看，卡住的地方可能有新的出口。","用「如果我是朋友，我會怎麼看」想一次。"],
-["XIII","死神","不是壞事，而是結束一個階段，讓新的開始有位置。","整理一個抽屜，丟掉用不到的東西。"],
-["XIV","節制","慢慢來，找到剛剛好的平衡。","今天少做一件事，留一點空白。"],
-["XV","惡魔","看看是什麼習慣或關係綁住了妳，妳可以鬆開它。","寫下一個想改掉的小習慣。"],
-["XVI","高塔","變動來得突然，但也讓不穩的東西有機會重建。","先照顧好睡眠和吃飯，其他慢慢來。"],
-["XVII","星星","希望還在，療癒需要時間。","看看天空，或聽一首讓妳安心的歌。"],
-["XVIII","月亮","不安常常來自看不清，先別急著下結論。","把擔心的事寫下來，分成事實和想像。"],
-["XIX","太陽","把能量留給讓妳開心的人和事。","去曬十分鐘太陽，或散個步。"],
-["XX","審判","回頭看看自己走過的路，妳比想像中更勇敢。","寫下今年一件讓妳驕傲的事。"],
-["XXI","世界","一段旅程告一段落，值得為自己慶祝。","給自己一個小獎勵。"]];
+["0","愚者","新的開始。不必等到什麼都準備好，帶著好奇心踏出第一步就好。","今天試一件從沒做過的小事。","衝動或猶豫都可能讓妳卡住，先看清楚再跳。","出發前列出一件需要先確認的事。"],
+["I","魔術師","妳手上已經有需要的工具，只是還沒拿出來用。","列出三件妳其實很擅長的事。","能力還在，只是現在有點分心，或還不太相信自己。","只挑一件事，專心做 20 分鐘。"],
+["II","女祭司","答案可能已經在妳心裡，給直覺一點安靜的時間。","睡前不滑手機，寫下心裡的一句話。","外面的聲音太多，蓋過了妳自己的感覺。","今天少看一點別人的意見，問問自己。"],
+["III","皇后","照顧別人之前，也記得好好照顧自己。","吃一頓好好的飯，慢慢吃。","付出太多、照顧太多，妳自己的杯子可能空了。","拒絕一件不必由妳做的事。"],
+["IV","皇帝","為自己訂一點規則和界線，生活會穩一些。","把明天最重要的一件事寫下來。","規則太緊或完全沒有界線，都會讓人累。","找一條可以鬆一點的規定，放過自己。"],
+["V","教皇","找一位信任的人聊聊，經驗可以借來用。","傳訊息給一位很久沒聯絡的朋友。","別人的標準不一定適合妳，可以重新想想。","寫下一個妳其實不認同的「應該」。"],
+["VI","戀人","面對選擇時，問問自己真正在乎的是什麼。","寫下這個選擇裡，妳最不想放棄的東西。","心裡想的和實際在做的有點不一致。","寫下妳最在乎的事，對照一下最近的選擇。"],
+["VII","戰車","方向清楚了，就一步一步往前推進。","把大目標拆成今天做得到的一小步。","力氣用在很多方向，反而走不動。","今天只往一個方向前進一小步。"],
+["VIII","力量","溫柔也是一種力量，不必逞強。","對自己說一句平常會對朋友說的鼓勵。","最近對自己比較嚴格，也比較沒耐心。","做一件讓身體放鬆的事，例如泡腳。"],
+["IX","隱者","暫時退一步，獨處不是孤單，是整理。","給自己 15 分鐘，什麼都不做。","退得太遠，可能有點孤立了。","主動傳一則訊息給一位朋友。"],
+["X","命運之輪","事情總會轉動，現在的低潮不會永遠停在這裡。","回想一次妳曾經撐過的難關。","事情不照計畫走，先接住能接的部分。","寫下這件事裡妳能控制的一件事。"],
+["XI","正義","誠實面對事實，公平地對待別人，也對待自己。","把一件拖著的事說清楚。","有些事還沒說清楚，或對自己不太公平。","把妳一直在讓步的事記下來。"],
+["XII","吊人","換個角度看，卡住的地方可能有新的出口。","用「如果我是朋友，我會怎麼看」想一次。","等得太久也是一種卡住，可以試著動一動。","給這件懸著的事訂一個決定日。"],
+["XIII","死神","不是壞事，而是結束一個階段，讓新的開始有位置。","整理一個抽屜，丟掉用不到的東西。","想結束的事遲遲放不下，改變被拖住了。","選一件早該放手的小東西，放掉它。"],
+["XIV","節制","慢慢來，找到剛剛好的平衡。","今天少做一件事，留一點空白。","最近有點失衡，某件事用掉太多力氣。","今天早點睡，把一件事延到明天。"],
+["XV","惡魔","看看是什麼習慣或關係綁住了妳，妳可以鬆開它。","寫下一個想改掉的小習慣。","妳已經看見綁住自己的東西，正在鬆開。","把想改的習慣減少一點點就好。"],
+["XVI","高塔","變動來得突然，但也讓不穩的東西有機會重建。","先照顧好睡眠和吃飯，其他慢慢來。","變動在醞釀，或妳正在努力避開它。","寫下最擔心的情況，再寫下妳能做的準備。"],
+["XVII","星星","希望還在，療癒需要時間。","看看天空，或聽一首讓妳安心的歌。","暫時看不太到希望，這很正常，會過去的。","找一件以前讓妳開心的小事，再做一次。"],
+["XVIII","月亮","不安常常來自看不清，先別急著下結論。","把擔心的事寫下來，分成事實和想像。","迷霧開始散了，有些事會慢慢看清楚。","把一個誤會或擔心，找人問清楚。"],
+["XIX","太陽","把能量留給讓妳開心的人和事。","去曬十分鐘太陽，或散個步。","開心的能量暫時被雲遮住，不代表它不在。","找一個讓妳笑的影片或回憶。"],
+["XX","審判","回頭看看自己走過的路，妳比想像中更勇敢。","寫下今年一件讓妳驕傲的事。","對自己太苛刻，一直在檢討。","寫下三件妳做得其實還不錯的事。"],
+["XXI","世界","一段旅程告一段落，值得為自己慶祝。","給自己一個小獎勵。","還差最後一點才完成，不用急著收尾。","列出完成這件事還缺的一步。"]];
 const ANS=["可以試試看","再等一等","答案在妳心裡","先問問信任的人","現在不是時候","放手去做吧","換個方法會更好","慢慢來就好","先照顧好自己","值得一試","不必急著決定","相信妳的直覺","多收集一點資訊","這件事沒有妳想的那麼難","先休息一下再想","答案是肯定的","可能不是現在","別讓別人替妳決定","往前一步看看","給它一點時間","妳已經準備好了","先做最小的那一步","說出妳真正的想法","可以，但要量力而為","這不是唯一的路","找個人一起做","換個角度看看","妳值得更好的","今天先不要","順其自然"];
 const TQA=[
 ["0–7 歲","幫孩子問",["孩子上幼兒園會適應嗎？","我該讓孩子多學才藝嗎？","怎麼教孩子保護自己的身體？","我是不是太累了，該找人幫忙帶孩子？"]],
@@ -995,20 +1001,22 @@ TQA[i][2].forEach(q=>{const b=document.createElement("button");b.textContent=q;b
 const ex=TQA[i][2];$("tq").placeholder="例如："+ex[Math.floor(Math.random()*ex.length)]};
 TQA.forEach(([lab,note],i)=>{const b=document.createElement("button");b.textContent=lab+(note?"（"+note+"）":"");b.onclick=()=>showTex(i);$("tage").append(b)});
 const setTQ=()=>{const all=TQA.flatMap(x=>x[2]);const ex=tAge===null?all:TQA[tAge][2];$("tq").placeholder="例如："+ex[Math.floor(Math.random()*ex.length)]};setTQ();
-let drawn=null;
-$("draw").onclick=()=>{drawn=TAROT[Math.floor(Math.random()*TAROT.length)];const c=$("card");c.hidden=false;c.innerHTML="";
+let drawnRev=false;let drawn=null;
+$("draw").onclick=()=>{drawn=TAROT[Math.floor(Math.random()*TAROT.length)];drawnRev=Math.random()<.5;const c=$("card");c.hidden=false;c.innerHTML="";c.classList.toggle("rev",drawnRev);
+const f=document.createElement("div");f.className="face";f.setAttribute("aria-hidden","true");const fn=document.createElement("span");fn.textContent=drawn[0];const fs=document.createElement("b");fs.textContent="✦";const fm=document.createElement("span");fm.textContent=drawn[1];f.append(fn,fs,fm);
+const w=document.createElement("div");
 const n=document.createElement("div");n.className="num";n.textContent="大牌 "+drawn[0];
-const h=document.createElement("div");h.className="name";h.textContent=drawn[1];
-const m=document.createElement("p");m.textContent=drawn[2];m.style.margin="0";
-const t=document.createElement("p");t.className="todo";t.textContent="今天可以做的小事："+drawn[3];
-c.append(n,h,m,t);$("tai").hidden=false;$("taiout").textContent="";$("draw").textContent="再抽一張";setTQ()};
+const h=document.createElement("div");h.className="name";h.textContent=drawn[1]+"　";const pos=document.createElement("span");pos.className="pos";pos.textContent=drawnRev?"逆位":"正位";h.append(pos);
+const m=document.createElement("p");m.textContent=drawnRev?drawn[4]:drawn[2];m.style.margin="0";
+const t=document.createElement("p");t.className="todo";t.textContent="今天可以做的小事："+(drawnRev?drawn[5]:drawn[3]);
+w.append(n,h,m,t);c.append(f,w);$("tai").hidden=false;$("taiout").textContent="";$("draw").textContent="再抽一張";setTQ()};
 $("readai").onclick=async()=>{if(!drawn)return;const out=$("taiout");out.textContent="AI 正在看牌…";
 const sample=await ai;
 if(!sample){out.textContent="目前這個檢視環境無法使用 AI，請登入 Claude 後開啟本頁。上面的牌義仍然可以參考。";return}
 $("readai").disabled=true;
 const q=$("tq").value.trim();
 const tr="你是女性網站「她的一生」裡「放鬆一下」角落的塔羅小幫手。用繁體中文，語氣溫暖、輕鬆，像朋友聊天。只做有趣的解讀，幫助對方放鬆心情、整理想法，不做預言，不保證結果。不要談星座。不要對健康、金錢、法律做具體判斷，遇到這類問題請溫柔建議找專業人士。如果對方提到想傷害自己或非常痛苦，請建議撥打 1925 安心專線。提到雙親時寫「母父」。不要用「更年期」，寫「邁入停經」。回答 150 字以內，最後給一個今天做得到的小行動。";
-const msg=(tAge!==null?"我的年紀在"+TQA[tAge][0]+(TQA[tAge][1]?"，我是"+TQA[tAge][1]:"")+"。":"")+"我抽到的牌是「"+drawn[1]+"」（"+drawn[2]+"）。"+(q?"我想問的是："+q:"我沒有特別想問的事，請給我今天的提醒。");
+const msg=(tAge!==null?"我的年紀在"+TQA[tAge][0]+(TQA[tAge][1]?"，我是"+TQA[tAge][1]:"")+"。":"")+"我抽到的牌是「"+drawn[1]+"」"+(drawnRev?"逆位（"+drawn[4]+"）。逆位請溫柔地解讀成需要留意或調整的地方，不要說得可怕。":"正位（"+drawn[2]+"）。")+(q?"我想問的是："+q:"我沒有特別想問的事，請給我今天的提醒。");
 try{const r=await sample([{role:"user",content:tr},{role:"assistant",content:"好的。"},{role:"user",content:msg}],{cache:false,onText:({text})=>out.textContent=text});out.textContent=r.text}
 catch(e){out.textContent="這次沒有成功，請稍後再試。"}
 $("readai").disabled=false};
