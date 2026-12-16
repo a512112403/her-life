@@ -66,7 +66,7 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 textarea{width:100%;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border-radius:8px;padding:8px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .box.tarot,.box.answer{padding:20px 24px;margin:14px 0 22px}.tarot .acts,.answer .acts{margin-top:14px}#tai{margin-top:14px}.agehint{margin:0 0 10px;color:var(--soft);font-size:.92rem}#tage{margin:0 0 12px}#tage button[aria-pressed=true]{background:var(--plum);color:var(--bg);border-color:var(--plum)}#tex{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}#tex button{white-space:normal;text-align:left;min-height:36px;font-size:14px;background:var(--bg)}.tarot label{display:block;font-size:.9rem;color:var(--soft);margin-bottom:8px}.tarot input{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}#card{margin-top:12px;border:2px solid var(--gold);border-radius:14px;padding:14px 16px;background:var(--bg)}#card .num{font-size:.8rem;color:var(--soft)}#card .name{font-size:1.4rem;font-weight:700;color:var(--plum);margin:2px 0 8px}#card .todo{font-size:.9rem;color:var(--soft);margin:8px 0 0}
-#card{display:flex;gap:14px;align-items:flex-start}
+#card:not([hidden]){display:flex;gap:14px;align-items:flex-start}
 #card .face{flex:none;width:58px;height:92px;border:2px solid var(--plum);border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:6px 2px;box-sizing:border-box;font-size:.7rem;color:var(--plum);background:var(--card);transition:transform .5s}
 #card .face b{font-size:1.3rem;color:var(--gold)}
 #card.rev .face{transform:rotate(180deg)}
