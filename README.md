@@ -16,3 +16,12 @@
 各張照片的作者、出處與授權寫在網頁上每張照片的說明文字裡，使用時請依各自的授權條件。
 
 資料查詢於 2026 年 12 月。健康與法律資訊不能取代專業意見。
+
+## AI 問答（Gemini）
+
+GitHub Pages 只能放靜態網頁，所以網站的「問 AI」和塔羅 AI 解讀透過 `worker/worker.js` 這個 Cloudflare Worker 呼叫 Google Gemini。
+
+- Gemini 金鑰只存在 Cloudflare 的 Secret（名稱 `GEMINI_API_KEY`），不要寫進這個儲存庫。
+- Worker 只接受來自 https://a512112403.github.io 的請求，每位訪客每分鐘最多 6 題、每天最多 40 題。
+- 模型預設 `gemini-3.5-flash-lite`，可在 Cloudflare 加上變數 `GEMINI_MODEL` 換掉。
+- `index.html` 裡的 `AI_URL` 填上 Worker 網址後，AI 功能才會在網站上出現。
