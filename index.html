@@ -965,7 +965,7 @@ const rule="你是女性議題網站「她的一生｜0 到 100 歲」的小助�
 const clean=t=>t.replace(/【資源[\s\S]*$/,"").trim();
 const hist=[];let asked=0;
 
-const CARDIMG=["00_Fool","01_Magician","02_High_Priestess","03_Empress","04_Emperor","05_Hierophant","06_Lovers","07_Chariot","08_Strength","09_Hermit","10_Wheel_of_Fortune","11_Justice","12_Hanged_Man","13_Death","14_Temperance","15_Devil","16_Tower","17_Star","18_Moon","19_Sun","20_Judgement","21_World"];
+const CARDIMG=["9/90/RWS_Tarot_00_Fool.jpg", "d/de/RWS_Tarot_01_Magician.jpg", "8/88/RWS_Tarot_02_High_Priestess.jpg", "d/d2/RWS_Tarot_03_Empress.jpg", "c/c3/RWS_Tarot_04_Emperor.jpg", "8/8d/RWS_Tarot_05_Hierophant.jpg", "d/db/RWS_Tarot_06_Lovers.jpg", "9/9b/RWS_Tarot_07_Chariot.jpg", "f/f5/RWS_Tarot_08_Strength.jpg", "4/4d/RWS_Tarot_09_Hermit.jpg", "3/3c/RWS_Tarot_10_Wheel_of_Fortune.jpg", "e/e0/RWS_Tarot_11_Justice.jpg", "2/2b/RWS_Tarot_12_Hanged_Man.jpg", "d/d7/RWS_Tarot_13_Death.jpg", "f/f8/RWS_Tarot_14_Temperance.jpg", "5/55/RWS_Tarot_15_Devil.jpg", "5/53/RWS_Tarot_16_Tower.jpg", "d/db/RWS_Tarot_17_Star.jpg", "7/7f/RWS_Tarot_18_Moon.jpg", "1/17/RWS_Tarot_19_Sun.jpg", "d/dd/RWS_Tarot_20_Judgement.jpg", "f/ff/RWS_Tarot_21_World.jpg"];
 const TAROT=[
 ["0","愚者","新的開始。不必等到什麼都準備好，帶著好奇心踏出第一步就好。","今天試一件從沒做過的小事。","衝動或猶豫都可能讓妳卡住，先看清楚再跳。","出發前列出一件需要先確認的事。"],
 ["I","魔術師","妳手上已經有需要的工具，只是還沒拿出來用。","列出三件妳其實很擅長的事。","能力還在，只是現在有點分心，或還不太相信自己。","只挑一件事，專心做 20 分鐘。"],
@@ -1007,7 +1007,7 @@ TQA.forEach(([lab,note],i)=>{const b=document.createElement("button");b.textCont
 const setTQ=()=>{const all=TQA.flatMap(x=>x[2]);const ex=tAge===null?all:TQA[tAge][2];$("tq").placeholder="例如："+ex[Math.floor(Math.random()*ex.length)]};setTQ();
 let drawnRev=false;let drawn=null;
 $("draw").onclick=()=>{drawn=TAROT[Math.floor(Math.random()*TAROT.length)];drawnRev=Math.random()<.5;const c=$("card");c.hidden=false;c.innerHTML="";c.classList.toggle("rev",drawnRev);
-const f=document.createElement("div");f.className="face pic";const fn=document.createElement("span");fn.textContent=drawn[0];const fs=document.createElement("b");fs.textContent="✦";const fm=document.createElement("span");fm.textContent=drawn[1];const im=document.createElement("img");im.src="https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_"+CARDIMG[TAROT.indexOf(drawn)]+".jpg?width=330";im.alt=drawn[1]+(drawnRev?"（逆位，牌面倒置）":"（正位）");im.width=110;im.height=190;im.onerror=()=>{im.remove();f.classList.remove("pic");f.setAttribute("aria-hidden","true");f.append(fn,fs,fm)};f.append(im);
+const f=document.createElement("div");f.className="face pic";const fn=document.createElement("span");fn.textContent=drawn[0];const fs=document.createElement("b");fs.textContent="✦";const fm=document.createElement("span");fm.textContent=drawn[1];const im=document.createElement("img");const cp=CARDIMG[TAROT.indexOf(drawn)],cf=cp.split("/")[2];let tries=0;im.src="https://upload.wikimedia.org/wikipedia/commons/thumb/"+cp+"/330px-"+cf;im.alt=drawn[1]+(drawnRev?"（逆位，牌面倒置）":"（正位）");im.width=110;im.height=190;im.onerror=()=>{if(tries++<2){setTimeout(()=>{im.src="https://commons.wikimedia.org/wiki/Special:FilePath/"+cf+"?width=330&r="+tries},1500);return}im.remove();f.classList.remove("pic");f.setAttribute("aria-hidden","true");f.append(fn,fs,fm)};f.append(im);
 const w=document.createElement("div");
 const n=document.createElement("div");n.className="num";n.textContent="大牌 "+drawn[0];
 const h=document.createElement("div");h.className="name";h.textContent=drawn[1]+"　";const pos=document.createElement("span");pos.className="pos";pos.textContent=drawnRev?"逆位":"正位";h.append(pos);
