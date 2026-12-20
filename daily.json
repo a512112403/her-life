@@ -1,56 +1,72 @@
 {
-  "updated": "2026-12-21T02:00:00+08:00",
+  "updated": "2026-12-21T02:30:00+08:00",
   "days": [
     {
       "date": "2026-12-21",
-      "title": "克里米亞大橋再遭攻擊、印巴邊境槍擊、真主黨上街，還有靜電的新解答",
-      "intro": "週日的國際新聞集中在三個長期緊張的地方：烏克蘭與俄羅斯、印度與巴基斯坦，以及黎巴嫩。新知則是一個看似日常、卻困擾物理學家很久的問題：為什麼同樣的材料碰在一起也會帶電。",
+      "title": "法國刪除「夫妻性義務」、南非改寫同意的標準、歐洲議會為墮胎權表態",
+      "intro": "這週有三件事都在問同一個問題：女性的身體由誰決定？結婚是不是等於永遠同意、沒有反抗是不是等於同意、墮胎該不該算基本人權。新知則是一項給腎臟病孕婦的小型試驗。",
       "news": [
         {
-          "region": "歐洲｜烏克蘭與俄羅斯",
-          "title": "烏克蘭三天內二度攻擊克里米亞大橋",
-          "body": "俄方任命的克里米亞首長說，烏克蘭在 12 月 20 日向連接俄羅斯與克里米亞的刻赤大橋發射超過 200 架無人機和飛彈，鐵路交通因此中斷，這是三天內第二次。烏克蘭軍方說有二十多次命中、橋的鐵路段受損，美聯社無法獨立查證。同一天，烏克蘭說俄軍砲擊札波羅熱州造成 4 人死亡、65 人受傷，超過 4 萬戶停電。",
-          "why": "美國居中的和談有一些進展，雙方 12 月 17 日剛完成戰爭以來最大規模的換俘，也計畫在聖誕與新年短暫停火，但前線仍然持續互相長程攻擊。",
+          "region": "歐洲｜法國",
+          "title": "法國國會通過：結婚不代表有義務發生性行為",
+          "body": "法國參議院 12 月 17 日完成最後表決，在民法第 215 條寫明：夫妻共同生活「不產生發生性關係的義務」，這句話也會在市政廳的結婚儀式上唸給新人聽。法律條文其實從沒寫過「夫妻義務」，但法院長期把拒絕性行為當成離婚過錯。2025 年 1 月，歐洲人權法院判法國敗訴：一位女性因多年拒絕與丈夫發生性關係（她說是因為健康問題和家暴），被判為離婚的唯一過錯方。",
+          "why": "國會裡沒有人反對這個原則，眾議院以 420 票對 0 票通過，爭論在於要寫多細。眾議員原本還想明文規定「拒絕性行為不能當作過錯離婚的理由」，參議院認為法官本來就能排除、這句多餘而刪掉，最後版本只留下第一條。提案的眾議員加林說：夫妻義務已經離開法律，接下來要讓它離開人們的腦袋和床上。",
           "sources": [
             {
-              "name": "美聯社（WSLS 轉載）",
-              "url": "https://www.wsls.com/news/world/2026/12/20/russia-kills-4-in-ukraine-as-kyiv-attacks-crimeas-kerch-bridge-with-200-drones-and-missiles/"
+              "name": "Ouest-France",
+              "url": "https://www.ouest-france.fr/societe/mariage/devoir-conjugal-le-parlement-adopte-definitivement-la-fin-de-toute-obligation-de-relations-sexuelles-dans-le-mariage-39f73a4a-fa02-11f1-bc35-f5b0b2963f67"
+            },
+            {
+              "name": "法國參議院委員會報告",
+              "url": "https://www.senat.fr/rap/l26-197/l26-197.html"
+            },
+            {
+              "name": "Euronews",
+              "url": "https://www.euronews.com/2026/12/17/end-of-conjugal-duty-france-says-marriage-is-not-a-licence-to-use-a-spouses-body"
             }
           ]
         },
         {
-          "region": "南亞｜印度與巴基斯坦",
-          "title": "邊境一名男子遭射殺，印巴互相召見外交官",
-          "body": "12 月 17 日，一名巴基斯坦男子在旁遮普省卡蘇爾附近的邊界被印度邊境安全部隊開槍打死。巴基斯坦說他是正在耕作、沒有武器的農民，也沒有越界；印度則說有人從巴方越界滲透，要求巴基斯坦調查走私集團。兩國隨後各自召見對方外交官抗議。",
-          "why": "兩個擁有核武的鄰國關係本來就緊繃，本月稍早巴基斯坦還指控印度情報單位策劃俾路支省一起礦場攻擊，印度否認。小事件也可能讓局勢升溫。",
+          "region": "非洲｜南非",
+          "title": "南非憲法法院：被告不能只說「我以為她同意」就脫罪",
+          "body": "南非憲法法院 12 月 15 日判定《性犯罪法》部分條文違憲。案子的起點是一位女性在性侵當下僵住、沒有反抗，加害者卻因為檢方無法證明他「知道」她不同意而無罪。法院說，不能因為加害者有不合理的「以為對方同意」就讓被害人失去保護，沒有反抗或順從也不等於同意。國會有兩年時間修法。",
+          "why": "爭點在於舉證的重心放在哪裡：舊規定沿用刑法要證明犯意的原則，必須證明被告知道對方不同意；提告的女性和支持團體則主張，每個人都該採取合理步驟確認對方同意，而不是自己假設。支持團體認為這能讓更多案子被起訴、定罪，新標準怎麼寫則要等國會修法。南非 7 到 9 月就有近一萬件強制性交報案。",
           "sources": [
             {
-              "name": "Al Jazeera",
-              "url": "https://www.aljazeera.com/news/2026/12/20/pakistan-and-india-summon-diplomats-over-border-incident"
+              "name": "BBC（Club of Mozambique 轉載）",
+              "url": "https://clubofmozambique.com/news/south-africas-top-court-strikes-down-rape-law-in-landmark-ruling-on-consent"
             }
           ]
         },
         {
-          "region": "中東｜黎巴嫩",
-          "title": "真主黨在貝魯特政府總部附近大規模集會",
-          "body": "12 月 20 日，真主黨支持者聚集在貝魯特市中心、靠近總理府的廣場，這是他們抗議近三週以來最大的一次動員。起因是政府 12 月 1 日把一宗約半噸走私炸藥的案子送交最高法院，以危害國家安全審理。真主黨領袖卡西姆透過電視演說，指控政府屈服於美國和以色列、要解除真主黨的武裝。",
-          "why": "黎巴嫩政府在美國居中的框架下承諾解除真主黨武裝，總理薩拉姆說願意對話但不會退讓。抗議已經封鎖通往機場的道路，衝突中有超過 150 名軍警受傷。",
+          "region": "歐洲｜歐盟與聯合國",
+          "title": "歐洲議會要求歐盟在聯合國捍衛安全合法的墮胎",
+          "body": "歐洲議會 12 月 16 日以 417 票贊成、171 票反對、51 票棄權，通過給歐盟理事會的建議，作為明年 3 月聯合國婦女地位委員會的歐盟立場。內容包括縮小薪資與退休金的性別差距、資助聯合國婦女署，並把性與生殖健康視為人權，包括可負擔、不歧視地取得墮胎等醫療。這份建議沒有法律約束力。",
+          "why": "支持者說，各國對女性的援助經費正在大幅縮減，歐洲必須在聯合國「用同一個聲音說話」。反對者，例如波蘭的保守法律團體，認為醫療政策屬於各會員國，歐盟不該把墮胎帶進外交立場；他們也指出，歐盟在聯合國的立場需要全體會員國同意，波蘭政府可以擋下這段文字。",
           "sources": [
             {
-              "name": "Al Jazeera",
-              "url": "https://www.aljazeera.com/news/2026/12/20/hezbollah-rallies-near-government-hq-as-lebanon-power-struggle-intensifies"
+              "name": "Agence Europe",
+              "url": "https://agenceurope.eu/en/bulletin/article/14005/32/71st-session-of-un-commission-on-the-status-of-women-european-parliament-adopts-its-recommendations-to-eu-council"
+            },
+            {
+              "name": "Renew Europe（支持方）",
+              "url": "https://www.reneweuropegroup.eu/news/2026-12-16/parliament-calls-for-a-united-eu-stance-on-womens-rights-at-the-united-nations"
+            },
+            {
+              "name": "InfoVaticana（反對方觀點）",
+              "url": "https://infovaticana.com/en/2026/12/19/the-european-parliament-calls-for-defending-access-to-safe-and-legal-abortion-before-the-un/"
             }
           ]
         }
       ],
       "science": {
-        "title": "同樣的材料碰在一起為什麼會帶電？答案可能是表面那層「髒東西」",
-        "body": "奧地利科學技術研究所的團隊用聲波讓一顆顆石英玻璃小顆粒懸浮在空中，再讓它們撞擊同材質的板子，精準量測每次碰撞前後的電荷。他們發現，決定電荷往哪邊跑的不是材料本身，也不是濕氣，而是表面一層從環境中沾上的極薄碳化合物：把這層碳加熱或用電漿去掉，帶電方向就會反過來，大約一天後碳回到表面，又恢復原狀。研究發表在《自然》期刊。",
-        "caution": "實驗只用了幾種氧化物材料，而且在實驗室的控制條件下進行。新聞稿提到這可能幫助解釋沙塵暴、火山灰閃電，甚至生命起源與行星形成，但那些都還只是推測。",
+        "title": "甜菜根汁可能幫助患有慢性腎臟病的孕婦",
+        "body": "倫敦國王學院找來英國 8 家醫院、108 位患有第 2 到 5 期慢性腎臟病、在懷孕 25 週前加入研究的孕婦，隨機分成兩組：一組照常照護，另一組每天加喝一份含硝酸鹽的甜菜根汁。喝甜菜根汁的那組，嚴重不良事件少了大約 70%，其中約一半發生在新生兒身上；病情較重的孕婦也看到產後腎功能較好、寶寶較少需要住進新生兒加護病房的趨勢，而且沒有出現血鉀過高的問題。研究發表在《Kidney International Reports》。",
+        "caution": "這是一項小型的前期試驗，目的是看大型試驗可不可行，那些趨勢還沒被證實。研究團隊說這是值得繼續研究的起點，不是已證實的治療。懷孕又有腎臟病的人，飲食改變請先和醫師討論。",
         "sources": [
           {
-            "name": "ScienceDaily（ISTA 新聞稿）",
-            "url": "https://www.sciencedaily.com/releases/2026/12/261217005712.htm"
+            "name": "ScienceDaily（倫敦國王學院新聞稿）",
+            "url": "https://www.sciencedaily.com/releases/2026/12/261218015846.htm"
           }
         ]
       }
