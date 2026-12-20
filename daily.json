@@ -24,7 +24,82 @@
               "name": "Euronews",
               "url": "https://www.euronews.com/2026/12/17/end-of-conjugal-duty-france-says-marriage-is-not-a-licence-to-use-a-spouses-body"
             }
-          ]
+          ],
+          "analysis": {
+            "views": [
+              {
+                "who": "提案的綠黨與左派議員（女性主義立場）",
+                "view": "婚姻不能被當成一次同意、終身有效；民法應該跟刑法一樣以「同意」為核心。提案人加林也說，改法只是第一步，觀念還要從人們的腦袋和床上離開。",
+                "sources": [
+                  {
+                    "name": "法國參議院委員會報告",
+                    "url": "https://www.senat.fr/rap/l26-197/l26-197.html"
+                  },
+                  {
+                    "name": "Ouest-France",
+                    "url": "https://www.ouest-france.fr/societe/mariage/devoir-conjugal-le-parlement-adopte-definitivement-la-fin-de-toute-obligation-de-relations-sexuelles-dans-le-mariage-39f73a4a-fa02-11f1-bc35-f5b0b2963f67"
+                  }
+                ]
+              },
+              {
+                "who": "左派內部的不同意見（共產黨、社會黨參議員）",
+                "view": "反對參議院一度把「性關係」改成較模糊的「親密關係」，認為用模糊字眼是倒退；社會黨參議員也擔心，額外寫進離婚條文，反而會開啟一張「哪些行為算過錯」的清單。",
+                "sources": [
+                  {
+                    "name": "法國參議院 4 月 9 日院會紀錄",
+                    "url": "https://www.senat.fr/seances/s202604/s20260409/s20260409_mono.html"
+                  }
+                ]
+              },
+              {
+                "who": "右派與中間偏右（共和黨、參議院法律委員會）",
+                "view": "原則上支持，但認為這在法律上是多餘的，主要是傳遞訊息；共和黨參議員卡納耶說它「不是一場法律革命」，委員會也希望民法不要無必要地加字。",
+                "sources": [
+                  {
+                    "name": "法國參議院 4 月 9 日院會紀錄",
+                    "url": "https://www.senat.fr/seances/s202604/s20260409/s20260409_mono.html"
+                  },
+                  {
+                    "name": "法國參議院委員會報告",
+                    "url": "https://www.senat.fr/rap/l26-197/l26-197.html"
+                  }
+                ]
+              },
+              {
+                "who": "女性主義者之間的分歧",
+                "view": "綠黨參議員沃格爾支持這部法律，但說光靠它擋不住問題；也有人主張寫得越明確越好，所以對刪掉離婚條文感到遺憾。分歧在於法律該做到多少，而不是方向。",
+                "sources": [
+                  {
+                    "name": "法國參議院 4 月 9 日院會紀錄",
+                    "url": "https://www.senat.fr/seances/s202604/s20260409/s20260409_mono.html"
+                  },
+                  {
+                    "name": "法國參議院委員會報告",
+                    "url": "https://www.senat.fr/rap/l26-197/l26-197.html"
+                  }
+                ]
+              },
+              {
+                "who": "男權主義的看法",
+                "view": "我們沒有找到男權團體針對這部法律的公開評論。法國高等平等委員會的性別歧視調查指出，男權網路社群常見的主張是男性在分居後的子女監護中吃虧：64% 的男性和 48% 的女性同意女性在監護上占優勢。這是相關的社會情緒，不是對這部法律的表態。",
+                "sources": [
+                  {
+                    "name": "Zinfos974（高等平等委員會報告）",
+                    "url": "https://www.zinfos974.com/journee-nationale-contre-le-sexisme-une-lutte-sous-tension-entre-alerte-sur-le-masculinisme-et-la-fin-du-devoir-conjugal/"
+                  }
+                ]
+              }
+            ],
+            "complex": "法律條文從來沒寫「夫妻性義務」，它是法院長期解釋出來的，所以爭點不在要不要廢，而在「寫下來」本身有沒有用。另外，婚內強制性交在刑法上早就是犯罪，這部法律改的是民法：拒絕性行為能不能在離婚時被算成過錯。律師事務所的分析也認為，2025 年歐洲人權法院判決後，實務上這種過錯離婚已經站不住，新法比較是象徵和教育意義。",
+            "causes": "法國民法典源自 1804 年，把婚姻定義為「共同生活」，法院把它延伸解釋成包含性。改變的直接推力來自外部：2025 年歐洲人權法院判法國敗訴，再加上近年法國刑法逐步以「同意」來定義性侵，民法的舊解釋就顯得矛盾。",
+            "extra_sources": [
+              {
+                "name": "Soa 律師事務所分析",
+                "url": "https://www.soa-avocats.com/blog/fin-du-devoir-conjugal-quel-impact-sur-le-divorce-pour-faute"
+              }
+            ],
+            "culture": "法國的家庭法長期以丈夫為一家之主：已婚女性到 1965 年才能不經丈夫同意自己工作、開銀行帳戶，1970 年「父權」才改為父母共同的親權；婚內強制性交要到 1990 年才由最高法院確認可以成立。天主教傳統把性視為婚姻的一部分，這種觀念也留在法院的解釋裡。法國同時是很早把結婚當成公民儀式的國家，所以新法選擇在市政廳的婚禮上唸出來，把觀念改變放進每一場婚禮。"
+          }
         },
         {
           "region": "非洲｜南非",
@@ -35,8 +110,69 @@
             {
               "name": "BBC（Club of Mozambique 轉載）",
               "url": "https://clubofmozambique.com/news/south-africas-top-court-strikes-down-rape-law-in-landmark-ruling-on-consent"
+            },
+            {
+              "name": "Mail & Guardian",
+              "url": "https://mg.co.za/news/south-africa/2026-12-17-consent-cannot-be-something-we-assume/"
             }
-          ]
+          ],
+          "analysis": {
+            "views": [
+              {
+                "who": "提告者與 Embrace Project（被害人權益、女性主義）",
+                "view": "被告不該只憑自己的假設就認定對方同意，而要採取合理步驟確認；拿掉這個漏洞，會有更多案子能起訴、定罪。",
+                "sources": [
+                  {
+                    "name": "BBC（Club of Mozambique 轉載）",
+                    "url": "https://clubofmozambique.com/news/south-africas-top-court-strikes-down-rape-law-in-landmark-ruling-on-consent"
+                  },
+                  {
+                    "name": "Mail & Guardian",
+                    "url": "https://mg.co.za/news/south-africa/2026-12-17-consent-cannot-be-something-we-assume/"
+                  }
+                ]
+              },
+              {
+                "who": "NotInMyName 等反性別暴力團體",
+                "view": "「同意不是沉默，也不是順從。」除了修法，也要挑戰縱容性侵的文化。",
+                "sources": [
+                  {
+                    "name": "BBC（Club of Mozambique 轉載）",
+                    "url": "https://clubofmozambique.com/news/south-africas-top-court-strikes-down-rape-law-in-landmark-ruling-on-consent"
+                  }
+                ]
+              },
+              {
+                "who": "女性主義者之間的分歧",
+                "view": "金山大學法律研究中心（CALS）主張，性犯罪應該以「脅迫的情境」來定義，而不是看被害人有沒有同意，這個主張被法院駁回。持不同意見的科拉彭大法官也提醒，以「同意」為中心的做法，可能讓法庭過度檢視被害人說了什麼、做了什麼，反而忽略權力、支配和恐懼。",
+                "sources": [
+                  {
+                    "name": "Mail & Guardian",
+                    "url": "https://mg.co.za/news/south-africa/2026-12-17-consent-cannot-be-something-we-assume/"
+                  }
+                ]
+              },
+              {
+                "who": "被告權利與公平審判",
+                "view": "我們沒有找到辯護律師公開批評這項判決。報導作者提醒，指控不等於有罪，檢方仍須證明到無合理懷疑，國會修法時也要保住公平審判。",
+                "sources": [
+                  {
+                    "name": "Mail & Guardian",
+                    "url": "https://mg.co.za/news/south-africa/2026-12-17-consent-cannot-be-something-we-assume/"
+                  }
+                ]
+              },
+              {
+                "who": "男權主義的看法",
+                "view": "我們沒有找到男權團體對這項判決的公開評論。",
+                "sources": []
+              }
+            ],
+            "complex": "刑法的基本原則是要證明被告有犯意，所以舊規定要證明他「知道」對方不同意；但這讓「我真心以為她同意」即使很不合理也能脫罪。新判決把標準拉到「合理」，而怎麼界定合理、怎麼避免變成審查被害人的反應，要等國會在兩年內修法。另外，「同意模式」和「脅迫模式」之爭，在各國女性主義法學界都還在辯論。",
+            "causes": "這個案子的被害人在受侵害時僵住，這是很常見的創傷反應，卻常被警察、法院和社會追問「為什麼不反抗、不喊、不離開」。評論者也指出，把「堅持」當浪漫、把「猶豫」當成要克服的阻礙的男性文化，是問題的一部分。南非性暴力的通報數量長期很高，2025 年政府已把性別暴力列為國家災難。",
+            "extra_sources": [],
+            "culture": "南非經歷種族隔離，社會長期處在高暴力與貧富不均中，性別暴力的通報數一直居高不下。不同族群各有傳統，但許多社群都有要女性順從、不要張揚家醜的壓力，被害人說出口或報案都要付出代價。另一方面，南非 1996 年的憲法以平等和尊嚴為核心，民間團體很常直接上憲法法院爭取權利，這次判決也是被害人自己提告推動的。"
+          }
         },
         {
           "region": "歐洲｜歐盟與聯合國",
@@ -49,6 +185,10 @@
               "url": "https://agenceurope.eu/en/bulletin/article/14005/32/71st-session-of-un-commission-on-the-status-of-women-european-parliament-adopts-its-recommendations-to-eu-council"
             },
             {
+              "name": "HowTheyVote.eu（各黨團投票）",
+              "url": "https://howtheyvote.eu/votes/201815"
+            },
+            {
               "name": "Renew Europe（支持方）",
               "url": "https://www.reneweuropegroup.eu/news/2026-12-16/parliament-calls-for-a-united-eu-stance-on-womens-rights-at-the-united-nations"
             },
@@ -56,7 +196,62 @@
               "name": "InfoVaticana（反對方觀點）",
               "url": "https://infovaticana.com/en/2026/12/19/the-european-parliament-calls-for-defending-access-to-safe-and-legal-abortion-before-the-un/"
             }
-          ]
+          ],
+          "analysis": {
+            "views": [
+              {
+                "who": "左派與中間派（社會黨團、綠黨、左翼、Renew）",
+                "view": "幾乎全數贊成。他們的理由是：各國對外援助大幅縮減（OECD 國家 2025 年減少 23.1%），全球女性權利正在倒退，歐盟必須在聯合國「用同一個聲音說話」，把性與生殖健康當成人權。",
+                "sources": [
+                  {
+                    "name": "Renew Europe（支持方）",
+                    "url": "https://www.reneweuropegroup.eu/news/2026-12-16/parliament-calls-for-a-united-eu-stance-on-womens-rights-at-the-united-nations"
+                  },
+                  {
+                    "name": "HowTheyVote.eu（各黨團投票）",
+                    "url": "https://howtheyvote.eu/votes/201815"
+                  }
+                ]
+              },
+              {
+                "who": "中間偏右（歐洲人民黨，EPP）",
+                "view": "這份建議的報告人就是 EPP 議員，黨團多數贊成（133 票贊成、7 票反對、22 票棄權），但 EPP 要求把提到墮胎的段落分開表決，顯示黨內對墮胎字眼有保留。",
+                "sources": [
+                  {
+                    "name": "HowTheyVote.eu（各黨團投票）",
+                    "url": "https://howtheyvote.eu/votes/201815"
+                  },
+                  {
+                    "name": "InfoVaticana（反對方觀點）",
+                    "url": "https://infovaticana.com/en/2026/12/19/the-european-parliament-calls-for-defending-access-to-safe-and-legal-abortion-before-the-un/"
+                  }
+                ]
+              },
+              {
+                "who": "右派與民族主義（愛國者黨團、保守與改革黨團、主權國家歐洲黨團）",
+                "view": "幾乎全數反對。波蘭的保守法律團體 Ordo Iuris 和反墮胎聯盟認為，醫療政策屬於各會員國，歐盟不該「從後門」把墮胎放進外交立場，也指出波蘭憲法保護每個人的生命。",
+                "sources": [
+                  {
+                    "name": "HowTheyVote.eu（各黨團投票）",
+                    "url": "https://howtheyvote.eu/votes/201815"
+                  },
+                  {
+                    "name": "InfoVaticana（反對方觀點）",
+                    "url": "https://infovaticana.com/en/2026/12/19/the-european-parliament-calls-for-defending-access-to-safe-and-legal-abortion-before-the-un/"
+                  }
+                ]
+              },
+              {
+                "who": "男權主義的看法",
+                "view": "我們沒有找到男權團體對這次表決的公開評論。",
+                "sources": []
+              }
+            ],
+            "complex": "這份建議沒有法律約束力，而且歐盟在聯合國的立場需要所有會員國同意，所以議會的多數票不一定能變成歐盟的正式立場。墮胎在各會員國的法律差異很大，「歐盟能不能代表大家發言」本身就是爭點，不只是贊成或反對墮胎。",
+            "causes": "對外援助縮減讓女性相關計畫失去經費，支持方因此想在聯合國先守住立場；另一方面，歐洲議會的右派黨團近年席次增加，加上部分國家有強烈的宗教與憲法傳統，讓墮胎議題在歐盟層級一直很難取得共識。",
+            "extra_sources": [],
+            "culture": "墮胎在歐洲各國的文化差異很大：法國 2024 年把墮胎自由寫進憲法，波蘭則在 2020 年憲法法庭判決後幾乎全面禁止。波蘭的天主教會和國家認同緊密相連，反墮胎團體影響力很大，所以波蘭的保守團體特別在意歐盟是否替會員國發言。歐盟本身也是由文化、宗教傳統不同的國家組成，這是共同立場難以形成的根本原因。"
+          }
         }
       ],
       "science": {

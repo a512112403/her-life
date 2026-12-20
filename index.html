@@ -62,7 +62,11 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .dnews h4{font-family:"Noto Serif TC",serif;color:var(--plum);font-size:1.15rem;margin:4px 0 8px;line-height:1.4}
 .dnews .dwhy{font-size:.95rem}
 .dnews .dsrc{font-size:.9rem;color:var(--soft);margin:0}
-.dsci{border-left:4px solid var(--gold)}.ep small{color:var(--soft)}
+.dsci{border-left:4px solid var(--gold)}
+.dana{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 0}
+.dana summary{cursor:pointer;font-weight:700;color:var(--plum)}
+.dana[open] summary{margin-bottom:8px}
+.dana .dsrc{margin:-8px 0 12px}.ep small{color:var(--soft)}
 .box details{padding:0;margin:6px 0;background:none}
 #gpane ul{padding-left:20px}#gpane li{margin:8px 0}
 #fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--red);color:var(--bg);border-color:var(--red)}
@@ -516,7 +520,7 @@ textarea{width:100%;font:inherit;font-size:16px;background:var(--bg);color:var(-
 
 <section class="panel" id="daily" data-label="每日一篇" hidden>
 <h2>每日一篇</h2>
-<p class="lead">每天早上 8 點前更新：幾則從女性視角看的國際新聞，加上一則跟女性有關的新知。每則都附上原始報導，想多了解可以點進去讀。</p>
+<p class="lead">每天早上 8 點前更新：幾則從女性視角看的國際新聞，加上一則跟女性有關的新知。每則新聞都有「視角分析」，整理不同立場怎麼看、背後的原因和當地文化，也附上原始報導。</p>
 <div id="dailyBody"><p class="note">載入中…</p></div>
 <div id="dailyPast"></div>
 <p class="note">內容是依各家媒體與研究機構的報導重新整理的摘要，可能有疏漏，請以原始報導為準。</p>
@@ -772,7 +776,7 @@ const dFmt=d=>{const [y,m,dd]=d.split("-").map(Number);const w="日一二三四�
 let DAILY=null;
 const dShow=i=>{const day=DAILY.days[i],b=$("dailyBody");b.innerHTML="";
 b.append(dEl("p","ddate",dFmt(day.date)),dEl("h3",null,day.title));if(day.intro)b.append(dEl("p",null,day.intro));
-(day.news||[]).forEach(n=>{const box=dEl("div","box dnews");box.append(dEl("small",null,n.region),dEl("h4",null,n.title),dEl("p",null,n.body));if(n.why){const w=dEl("p","dwhy");w.append(dEl("b",null,"為什麼值得關注："),n.why);box.append(w)}box.append(dSrc(n.sources));b.append(box)});
+(day.news||[]).forEach(n=>{const box=dEl("div","box dnews");box.append(dEl("small",null,n.region),dEl("h4",null,n.title),dEl("p",null,n.body));if(n.why){const w=dEl("p","dwhy");w.append(dEl("b",null,"為什麼值得關注："),n.why);box.append(w)}box.append(dSrc(n.sources));const A=n.analysis;if(A){const det=dEl("details","dana"),sm=dEl("summary",null,"視角分析：各方怎麼看？");det.append(sm);(A.views||[]).forEach(v=>{const p=dEl("p");p.append(dEl("b",null,v.who+"："),v.view);det.append(p);if(v.sources&&v.sources.length)det.append(dSrc(v.sources))});[["complex","為什麼複雜"],["causes","背後的原因"],["culture","當地文化"]].forEach(([k,lab])=>{if(A[k]){const p=dEl("p");p.append(dEl("b",null,lab+"："),A[k]);det.append(p)}});if(A.extra_sources&&A.extra_sources.length)det.append(dSrc(A.extra_sources));det.append(dEl("p","note","各方立場依原始發言與報導整理；「為什麼複雜」「背後的原因」「當地文化」是編輯根據資料寫的整理，不代表任何一方。"));box.append(det)}b.append(box)});
 if(day.science){const s=day.science,box=dEl("div","box dnews dsci");box.append(dEl("small",null,"今日新知"),dEl("h4",null,s.title),dEl("p",null,s.body));if(s.caution){const w=dEl("p","dwhy");w.append(dEl("b",null,"要留意："),s.caution);box.append(w)}box.append(dSrc(s.sources));b.append(box)}
 const past=$("dailyPast");past.innerHTML="";if(DAILY.days.length>1){past.append(dEl("p","note","前幾天的文章："));const row=dEl("div","acts");DAILY.days.forEach((d,j)=>{const bt=dEl("button",null,d.date.slice(5).replace("-","/"));bt.setAttribute("aria-pressed",j===i);bt.onclick=()=>{dShow(j);$("daily").scrollIntoView()};row.append(bt)});past.append(row)}};
 fetch("daily.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{if(!j.days||!j.days.length)throw 0;DAILY=j;dShow(0)}).catch(()=>{$("dailyBody").innerHTML='<p class="note">今天的文章暫時載入不了，請稍後再試。</p>'});
