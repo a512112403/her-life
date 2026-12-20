@@ -111,5 +111,5 @@ GitHub Pages 只能放靜態網頁，所以網站的「問 AI」和塔羅 AI 解
 6. 用詞跟網站一致：提到雙親寫「母父」，不用「更年期」而寫「邁入停經」。語氣平實，不下政治立場判斷。
 7. 把新的一天加到 `days` 最前面，更新 `updated`，刪掉超過 14 天的舊資料。
 8. 檢查 JSON 格式：`python3 -m json.tool daily.json > /dev/null`。
-9. 直接 commit 到 `main` 並 push（例如 `每日一篇 2026-12-22`），不用開 PR；網站約 1 分鐘後更新。
+9. 直接 commit 到 `main` 並 push（例如 `時事專欄 2026-12-22`），不用開 PR；網站約 1 分鐘後更新。
 10. 打開 https://a512112403.github.io/her-life/#news 確認新的專欄出現，三個分頁都點開看一次。
