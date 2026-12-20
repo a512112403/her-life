@@ -129,7 +129,7 @@ textarea{width:100%;font:inherit;font-size:16px;background:var(--bg);color:var(-
 <div id="dailyPast"></div>
 <p class="note">內容是依各家媒體與研究機構的報導重新整理的摘要，可能有疏漏，請以原始報導為準。</p>
 </div>
-<div class="newscol">
+<div class="newscol" id="morePart">
 <h2>更多主題</h2>
 <div class="acts" id="moreTopics"></div>
 </div>
@@ -788,7 +788,7 @@ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed"
 const cur=document.querySelector(`nav button[data-go="${h}"]`);if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
 const hd=document.querySelector("header"),y=hd.offsetTop+hd.offsetHeight;
 if(!first)window.scrollTo(0,Math.min(window.scrollY,y));
-first=false;const raw=decodeURIComponent(location.hash.slice(1)),isNews=raw==="news"||raw==="daily";$("stagesPart").hidden=isNews;$("news").classList.toggle("solo",isNews);if(isNews){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.go==="news"));setTimeout(()=>window.scrollTo(0,document.querySelector("header").offsetTop+document.querySelector("header").offsetHeight),0)}}
+first=false;const raw=decodeURIComponent(location.hash.slice(1)),isNews=raw==="news"||raw==="daily";$("stagesPart").hidden=isNews;$("morePart").hidden=isNews;$("news").classList.toggle("solo",isNews);if(isNews){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.go==="news"))}}
 addEventListener("hashchange",route);
 route();
 
