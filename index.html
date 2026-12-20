@@ -64,6 +64,7 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .dnews .dsrc{font-size:.9rem;color:var(--soft);margin:0}
 .dsci{border-left:4px solid var(--gold)}
 .newscol{margin-top:36px;padding-top:8px;border-top:3px solid var(--gold)}
+.newscol.solo{margin-top:0;padding-top:0;border-top:none}
 .ntabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .ntabs button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 16px;cursor:pointer}
 .nsec{font-size:1.35rem;margin:26px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--line);scroll-margin-top:12px}
@@ -107,12 +108,14 @@ textarea{width:100%;font:inherit;font-size:16px;background:var(--bg);color:var(-
 </nav>
 
 <section class="panel" id="start" data-label="總覽">
+<div id="stagesPart">
 <h2>一生的七個階段</h2>
 <p>下面每一格是一個年齡段，寫著那個階段最常被忽略的困境。點一格就會打開那一篇文章，其他內容會先收起來，讀完可以按「下一個階段」繼續往下走。每篇最後都附這個年紀的延伸閱讀與 Podcast 單集。</p>
 <div class="line" aria-hidden="true"><i style="--w:8;--c:#e9a23b"></i><i style="--w:11;--c:#d97a5b"></i><i style="--w:10;--c:#b32d55"></i><i style="--w:10;--c:#8a2f5f"></i><i style="--w:20;--c:#6b2d64"></i><i style="--w:10;--c:#552a5e"></i><i style="--w:31;--c:#3a1f42"></i></div>
 <p class="note">色帶長度依各年齡段涵蓋的年數畫成。</p>
 <div class="map" id="map"></div>
 <p class="note">數據多為台灣官方統計，查詢於 2026 年 12 月，每個數字旁都有來源連結。健康資訊不能取代醫師診斷。</p>
+</div>
 <div id="news" class="newscol">
 <h2>時事專欄</h2>
 <p class="lead">每天早上 8 點前更新，從女性的角度看國際和台灣的時事，再加上一則跟女性有關的新知。每則新聞都有「視角分析」，整理不同立場怎麼看、背後的原因、當地文化與現行風氣，以及民間的反應，也附上原始報導。</p>
@@ -785,7 +788,7 @@ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed"
 const cur=document.querySelector(`nav button[data-go="${h}"]`);if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
 const hd=document.querySelector("header"),y=hd.offsetTop+hd.offsetHeight;
 if(!first)window.scrollTo(0,Math.min(window.scrollY,y));
-first=false;const raw=decodeURIComponent(location.hash.slice(1));if(raw==="news"||raw==="daily"){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.go==="news"));setTimeout(()=>$("news").scrollIntoView({block:"start"}),0)}}
+first=false;const raw=decodeURIComponent(location.hash.slice(1)),isNews=raw==="news"||raw==="daily";$("stagesPart").hidden=isNews;$("news").classList.toggle("solo",isNews);if(isNews){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.go==="news"));setTimeout(()=>window.scrollTo(0,document.querySelector("header").offsetTop+document.querySelector("header").offsetHeight),0)}}
 addEventListener("hashchange",route);
 route();
 
