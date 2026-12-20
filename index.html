@@ -66,7 +66,7 @@ summary{cursor:pointer;font-weight:700;min-height:32px}
 .newscol{margin-top:36px;padding-top:8px;border-top:3px solid var(--gold)}
 .ntabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .ntabs button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 16px;cursor:pointer}
-.ntabs button[aria-selected="true"]{background:var(--plum);color:var(--bg);border-color:var(--plum)}
+.nsec{font-size:1.35rem;margin:26px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--line);scroll-margin-top:12px}
 .dana{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 0}
 .dana summary{cursor:pointer;font-weight:700;color:var(--plum)}
 .dana[open] summary{margin-bottom:8px}
@@ -117,14 +117,18 @@ textarea{width:100%;font:inherit;font-size:16px;background:var(--bg);color:var(-
 <h2>時事專欄</h2>
 <p class="lead">每天早上 8 點前更新，從女性的角度看國際和台灣的時事，再加上一則跟女性有關的新知。每則新聞都有「視角分析」，整理不同立場怎麼看、背後的原因、當地文化與現行風氣，以及民間的反應，也附上原始報導。</p>
 <div id="dailyHead"><p class="note">載入中…</p></div>
-<div class="ntabs" role="tablist" aria-label="時事專欄分類">
-<button role="tab" data-tab="world" aria-selected="true">國際</button>
-<button role="tab" data-tab="taiwan" aria-selected="false">台灣本土</button>
-<button role="tab" data-tab="science" aria-selected="false">今日新知</button>
+<div class="ntabs" aria-label="跳到專欄分區">
+<button data-jump="nw-world">國際</button>
+<button data-jump="nw-taiwan">台灣本土</button>
+<button data-jump="nw-science">今日新知</button>
 </div>
-<div id="dailyBody" role="tabpanel"></div>
+<div id="dailyBody"></div>
 <div id="dailyPast"></div>
 <p class="note">內容是依各家媒體與研究機構的報導重新整理的摘要，可能有疏漏，請以原始報導為準。</p>
+</div>
+<div class="newscol">
+<h2>更多主題</h2>
+<div class="acts" id="moreTopics"></div>
 </div>
 </section>
 
@@ -766,6 +770,7 @@ navBtn("start","總覽","ages");
 AGES.forEach(([id,label])=>navBtn(id,label,"ages"));
 TOPICS.forEach(([id,label])=>navBtn(id,label,"topics"));
 navBtn("news","時事專欄","newsrow");
+TOPICS.forEach(([id,label])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>go(id);$("moreTopics").append(b)});
 $("map").innerHTML=AGES.map(([id,label,t])=>`<button data-to="${id}"><b>${label}</b><span>${t}</span></button>`).join("");
 $("map").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.to)};
 const LEG={news:"start",daily:"start",work:"age-20",body:"age-8",role:"models",age:"start",reading:"start",goddess:"history",home:"start"};
@@ -792,12 +797,13 @@ let dTab="world",dIdx=0;
 const dNews=(n,b)=>{const box=dEl("div","box dnews");box.append(dEl("small",null,n.region),dEl("h4",null,n.title),dEl("p",null,n.body));if(n.why){const w=dEl("p","dwhy");w.append(dEl("b",null,"為什麼值得關注："),n.why);box.append(w)}box.append(dSrc(n.sources));const A=n.analysis;if(A){const det=dEl("details","dana"),sm=dEl("summary",null,"視角分析：各方怎麼看？");det.append(sm);(A.views||[]).forEach(v=>{const p=dEl("p");p.append(dEl("b",null,v.who+"："),v.view);det.append(p);if(v.sources&&v.sources.length)det.append(dSrc(v.sources))});[["complex","為什麼複雜"],["causes","背後的原因"],["culture","當地文化"],["climate","現行風氣"]].forEach(([k,lab])=>{if(A[k]){const p=dEl("p");p.append(dEl("b",null,lab+"："),A[k]);det.append(p);if(A[k+"_sources"]&&A[k+"_sources"].length)det.append(dSrc(A[k+"_sources"]))}});const R=A.reactions;if(R){det.append(dEl("p","dhd","民間反應"));const ul=dEl("ul","drx");(R.items||[]).forEach(it=>{const li=dEl("li");li.append(dEl("b",null,it.kind+"："),it.text);ul.append(li)});det.append(ul);if(R.context){const p=dEl("p");p.append(dEl("b",null,"怎麼看這些反應："),R.context);det.append(p)}if(R.sources&&R.sources.length)det.append(dSrc(R.sources))}if(A.extra_sources&&A.extra_sources.length)det.append(dSrc(A.extra_sources));det.append(dEl("p","note","各方立場依原始發言與報導整理；「為什麼複雜」「背後的原因」「當地文化」「現行風氣」「怎麼看這些反應」是編輯根據資料寫的整理，不代表任何一方；民間反應只反映部分人的看法，不代表整個社會。"));box.append(det)}b.append(box)};
 const dParts=day=>{const ns=day.news||[];return{world:day.world||ns.filter(x=>!/^台灣/.test(x.region||"")),taiwan:day.taiwan||ns.filter(x=>/^台灣/.test(x.region||""))}};
 const dRender=()=>{const day=DAILY.days[dIdx],P=dParts(day),b=$("dailyBody");b.innerHTML="";
-document.querySelectorAll(".ntabs button").forEach(t=>{const k=t.dataset.tab,c=k==="science"?(day.science?1:0):P[k].length;t.textContent={world:"國際",taiwan:"台灣本土",science:"今日新知"}[k]+(c?"（"+c+"）":"");t.setAttribute("aria-selected",k===dTab)});
-if(dTab==="science"){if(day.science){const s=day.science,box=dEl("div","box dnews dsci");box.append(dEl("small",null,"今日新知"),dEl("h4",null,s.title),dEl("p",null,s.body));if(s.caution){const w=dEl("p","dwhy");w.append(dEl("b",null,"要留意："),s.caution);box.append(w)}box.append(dSrc(s.sources));b.append(box)}else b.append(dEl("p","note","今天沒有新知。"))}
-else{const list=P[dTab];if(list.length)list.forEach(n=>dNews(n,b));else b.append(dEl("p","note",dTab==="taiwan"?(day.taiwan_note||"今天沒有找到可以查證、跟女性有關的台灣新聞。"):"今天沒有國際新聞。"))}};
+const sec=(id,label,n)=>{const h=dEl("h3","nsec",label+(n?"（"+n+"）":""));h.id=id;b.append(h)};
+sec("nw-world","國際",P.world.length);if(P.world.length)P.world.forEach(n=>dNews(n,b));else b.append(dEl("p","note","今天沒有國際新聞。"));
+sec("nw-taiwan","台灣本土",P.taiwan.length);if(P.taiwan.length)P.taiwan.forEach(n=>dNews(n,b));else b.append(dEl("p","note",day.taiwan_note||"今天沒有找到可以查證、跟女性有關的台灣新聞。"));
+sec("nw-science","今日新知",day.science?1:0);if(day.science){const s=day.science,box=dEl("div","box dnews dsci");box.append(dEl("small",null,"今日新知"),dEl("h4",null,s.title),dEl("p",null,s.body));if(s.caution){const w=dEl("p","dwhy");w.append(dEl("b",null,"要留意："),s.caution);box.append(w)}box.append(dSrc(s.sources));b.append(box)}else b.append(dEl("p","note","今天沒有新知。"))};
 const dShow=i=>{dIdx=i;const day=DAILY.days[i],h=$("dailyHead");h.innerHTML="";h.append(dEl("p","ddate",dFmt(day.date)),dEl("h3",null,day.title));if(day.intro)h.append(dEl("p",null,day.intro));dRender();
 const past=$("dailyPast");past.innerHTML="";if(DAILY.days.length>1){past.append(dEl("p","note","前幾天的專欄："));const row=dEl("div","acts");DAILY.days.forEach((d,j)=>{const bt=dEl("button",null,d.date.slice(5).replace("-","/"));bt.setAttribute("aria-pressed",j===i);bt.onclick=()=>{dShow(j);$("news").scrollIntoView()};row.append(bt)});past.append(row)}};
-document.querySelectorAll(".ntabs button").forEach(t=>t.onclick=()=>{dTab=t.dataset.tab;if(DAILY)dRender()});
+document.querySelectorAll(".ntabs button").forEach(t=>t.onclick=()=>{const el=$(t.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});
 fetch("daily.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{if(!j.days||!j.days.length)throw 0;DAILY=j;dShow(0)}).catch(()=>{$("dailyHead").innerHTML='<p class="note">今天的時事專欄暫時載入不了，請稍後再試。</p>'});
 
 const M=[
